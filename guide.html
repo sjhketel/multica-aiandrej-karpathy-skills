@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Andrej Karpathy Skills & Antigravity IDE 적용 가이드</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm 15mm 15mm 15mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+      color: #1e293b;
+      background-color: #ffffff;
+      line-height: 1.6;
+      font-size: 13.5px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Header Banner */
+    .header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: white;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #e0e7ff;
+      font-weight: 400;
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: #2563eb;
+      border-radius: 2px;
+    }
+
+    /* Cards Grid */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .principle-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      border-left: 4px solid #3b82f6;
+    }
+
+    .principle-card.p1 { border-left-color: #3b82f6; }
+    .principle-card.p2 { border-left-color: #10b981; }
+    .principle-card.p3 { border-left-color: #f59e0b; }
+    .principle-card.p4 { border-left-color: #8b5cf6; }
+
+    .principle-header {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .principle-subtitle {
+      font-size: 11.5px;
+      color: #64748b;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .principle-list {
+      list-style-type: none;
+      padding-left: 0;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .principle-list li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 3px;
+    }
+
+    .principle-list li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: #64748b;
+      font-weight: bold;
+    }
+
+    /* Comparison Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12px;
+    }
+
+    table th, table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    table th {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    table tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .tag-blue { background: #dbeafe; color: #1d4ed8; }
+    .tag-green { background: #dcfce7; color: #15803d; }
+    .tag-purple { background: #f3e8ff; color: #7e22ce; }
+
+    /* Code & Script Blocks */
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+      margin: 6px 0 12px 0;
+      overflow-x: hidden;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .code-comment {
+      color: #94a3b8;
+    }
+
+    .code-command {
+      color: #38bdf8;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #2563eb;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin: 10px 0;
+      color: #1e3a8a;
+    }
+
+    .callout strong {
+      color: #1d4ed8;
+    }
+
+    .callout-success {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      border-left-color: #16a34a;
+      color: #14532d;
+    }
+
+    .callout-success strong {
+      color: #15803d;
+    }
+
+    /* Steps */
+    .step-item {
+      display: flex;
+      margin-bottom: 10px;
+      align-items: flex-start;
+    }
+
+    .step-number {
+      background: #2563eb;
+      color: white;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 8px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-content {
+      font-size: 12.5px;
+    }
+
+    .step-content strong {
+      color: #0f172a;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-badge">Agentic AI Guide</div>
+      <h1>Andrej Karpathy Skills & Antigravity IDE 적용 가이드</h1>
+      <p>AI 코딩 에이전트의 치명적 실수 방지 원칙 및 실제 프로젝트 적용 매뉴얼</p>
+    </div>
+
+    <!-- Section 1: Background & Principles -->
+    <div class="section">
+      <div class="section-title">1. Karpathy 가이드라인 배경 및 4대 핵심 원칙</div>
+      <p style="font-size: 12.5px; color: #475569; margin-bottom: 12px;">
+        안드레이 카파시(전 Tesla AI 디렉터 / OpenAI 창립멤버)가 지적한 <strong>"LLM 코딩 모델의 반복되는 실수(임의 추측, 오버엔지니어링, 주변 코드 훼손, 불명확한 검증)"</strong>를 방지하기 위해 정립된 4가지 핵심 행동 지침입니다.
+      </p>
+
+      <div class="principles-grid">
+        <!-- P1 -->
+        <div class="principle-card p1">
+          <div class="principle-header">1. Think Before Coding</div>
+          <div class="principle-subtitle">코딩 전 사고 & 트레이드오프 제시</div>
+          <ul class="principle-list">
+            <li>모호한 요구사항을 임의로 넘겨짚지 않음</li>
+            <li>불확실하거나 모호한 점은 먼저 질문</li>
+            <li>다양한 구현 방식과 장단점을 사용자에게 제시</li>
+          </ul>
+        </div>
+
+        <!-- P2 -->
+        <div class="principle-card p2">
+          <div class="principle-header">2. Simplicity First</div>
+          <div class="principle-subtitle">단순성 최우선 & 오버엔지니어링 금지</div>
+          <ul class="principle-list">
+            <li>요청하지 않은 불필요한 기능/설정 추가 금지</li>
+            <li>단 1회성 로직을 위한 과도한 추상화 방지</li>
+            <li>50줄로 끝낼 수 있는 것을 200줄로 만들지 않음</li>
+          </ul>
+        </div>
+
+        <!-- P3 -->
+        <div class="principle-card p3">
+          <div class="principle-header">3. Surgical Changes</div>
+          <div class="principle-subtitle">외과수술식 최소 & 정밀 변경</div>
+          <ul class="principle-list">
+            <li>수정 대상이 아닌 인접 코드/주석 훼손 금지</li>
+            <li>기존 프로젝트의 코딩 스타일을 엄격히 존중</li>
+            <li>내가 수정한 코드로 인해 생긴 잔여물만 정리</li>
+          </ul>
+        </div>
+
+        <!-- P4 -->
+        <div class="principle-card p4">
+          <div class="principle-header">4. Goal-Driven Execution</div>
+          <div class="principle-subtitle">목표 기반 단계별 실행 및 검증</div>
+          <ul class="principle-list">
+            <li>"일단 만들기" 대신 명확한 성공 기준 수립</li>
+            <li>버그 수정 시 재현 테스트 작성 후 통과 확인</li>
+            <li>다단계 작업 시 [단계] → [검증] 루프 수행</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Antigravity IDE Implementation -->
+    <div class="section">
+      <div class="section-title">2. Antigravity IDE 프로젝트 적용 방법</div>
+
+      <div class="callout callout-success">
+        <strong>💡 핵심 차이점: 규칙(Rule) vs 스킬(Skill)</strong><br>
+        • <strong>규칙 (Rule - GEMINI.md):</strong> 에이전트가 코딩 작업을 할 때 <u>항상 100% 자동 적용</u>되므로 Karpathy 가이드라인에 가장 적합합니다. (추천 ⭐)<br>
+        • <strong>스킬 (Skill - SKILL.md):</strong> 온디맨드(필요 시) 형태로 로드되어 활용됩니다.
+      </div>
+
+      <table style="margin-top: 10px;">
+        <thead>
+          <tr>
+            <th style="width: 25%;">적용 방식</th>
+            <th style="width: 35%;">설정 파일 경로</th>
+            <th style="width: 40%;">특징 및 동작</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>방법 A. 프로젝트 규칙</strong><br><span class="tag tag-blue">가장 추천 ⭐</span></td>
+            <td><code>[내프로젝트]/GEMINI.md</code><br>또는 <code>.agents/rules/*.md</code></td>
+            <td>프로젝트 작업 시 에이전트가 항시 프롬프트 기본 지침으로 인식하여 무조건 준수함</td>
+          </tr>
+          <tr>
+            <td><strong>방법 B. 프로젝트 스킬</strong><br><span class="tag tag-purple">스킬 등록</span></td>
+            <td><code>[내프로젝트]/.agents/skills/<br>karpathy-guidelines/SKILL.md</code></td>
+            <td>프로젝트 내 스킬로 등록되며, 코딩/리팩토링 시 필요에 따라 에이전트가 참조</td>
+          </tr>
+          <tr>
+            <td><strong>방법 C. 전역(Global) 규칙</strong><br><span class="tag tag-green">모든 프로젝트</span></td>
+            <td><code>C:\Users\sjhketel\.gemini\<br>config\rules\karpathy.md</code></td>
+            <td>모든 워크스페이스 및 프로젝트 전역에 걸쳐 공통 행동 원칙으로 적용</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Page Break if needed for clean layout -->
+    <div class="page-break"></div>
+
+    <!-- Section 3: Step-by-Step & One-Click Scripts -->
+    <div class="section">
+      <div class="section-title">3. 내 프로젝트에 즉시 적용하는 명령어 (PowerShell)</div>
+      
+      <p style="font-size: 12px; color: #475569; margin-bottom: 6px;">
+        원하는 대상 프로젝트 경로(예: <code>D:\my-project</code>)에 터미널 명령어로 바로 복사할 수 있습니다.
+      </p>
+
+      <div class="step-item">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <strong>방법 A. 프로젝트 상시 규칙(`GEMINI.md`)으로 즉시 복사하기 (추천)</strong>
+          <div class="code-block"><span class="code-comment"># 대상 프로젝트 루트에 GEMINI.md로 복사</span>
+<span class="code-command">Copy-Item</span> "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" <span class="code-command">-Destination</span> "D:\my-project\GEMINI.md"</div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <strong>방법 B. 프로젝트 스킬(`.agents/skills/`)로 등록하기</strong>
+          <div class="code-block"><span class="code-comment"># 스킬 폴더 생성 후 SKILL.md 파일 복사</span>
+<span class="code-command">New-Item</span> <span class="code-command">-ItemType</span> Directory <span class="code-command">-Force</span> <span class="code-command">-Path</span> "D:\my-project\.agents\skills\karpathy-guidelines"
+<span class="code-command">Copy-Item</span> "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\skills\karpathy-guidelines\SKILL.md" <span class="code-command">-Destination</span> "D:\my-project\.agents\skills\karpathy-guidelines\SKILL.md"</div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <strong>방법 C. PC 전체(전역 Global) Antigravity에 항시 적용하기</strong>
+          <div class="code-block"><span class="code-comment"># 전역 config rules 폴더에 복사</span>
+<span class="code-command">New-Item</span> <span class="code-command">-ItemType</span> Directory <span class="code-command">-Force</span> <span class="code-command">-Path</span> "$env:USERPROFILE\.gemini\config\rules"
+<span class="code-command">Copy-Item</span> "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" <span class="code-command">-Destination</span> "$env:USERPROFILE\.gemini\config\rules\karpathy-guidelines.md"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Other AI IDE Support -->
+    <div class="section">
+      <div class="section-title">4. 타 개발 환경 (Cursor, Claude Code, Copilot) 적용 파일</div>
+      
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 25%;">개발 환경</th>
+            <th style="width: 35%;">사용 파일</th>
+            <th style="width: 40%;">배치 방법</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Claude Code</strong></td>
+            <td><code>CLAUDE.md</code></td>
+            <td>프로젝트 루트에 <code>CLAUDE.md</code> 배치 시 자동 로드</td>
+          </tr>
+          <tr>
+            <td><strong>Cursor IDE</strong></td>
+            <td><code>CURSOR.md</code> 또는 <code>.cursorrules</code></td>
+            <td>프로젝트 루트 또는 <code>.cursor/rules/</code> 폴더에 배치</td>
+          </tr>
+          <tr>
+            <td><strong>GitHub Copilot</strong></td>
+            <td><code>copilot-instructions.md</code></td>
+            <td><code>.github/copilot-instructions.md</code> 경로에 내용 추가</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Section 5: Practical Prompt Tips -->
+    <div class="section">
+      <div class="section-title">5. 실무 활용 팁 & 체감 효과</div>
+      <div class="callout">
+        <strong>🎯 규칙 적용 후 에이전트의 달라지는 점</strong><br>
+        1. <strong>사전 질문 및 방향 제시:</strong> 복잡한 요구 시 섣불리 코드를 짜지 않고 구조와 트레이드오프를 먼저 묻습니다.<br>
+        2. <strong>깔끔한 Git Diff:</strong> 내가 지시하지 않은 엉뚱한 주석 삭제, 파일 리포맷팅 등 사이드이펙트가 완전히 사라집니다.<br>
+        3. <strong>코드 낭비 최소화:</strong> 불필요한 디자인 패턴 남발 없이 딱 필요한 간결한 코드로 산출물이 나옵니다.
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div>Generated with Antigravity IDE • Reference: andrej-karpathy-skills</div>
+      <div>문서 생성일시: 2026-08-16</div>
+    </div>
+  </div>
+</body>
+</html>

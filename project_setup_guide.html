@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>내 프로젝트에 Karpathy 가이드라인 적용 가이드</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm 14mm 12mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+      color: #1e293b;
+      background-color: #ffffff;
+      line-height: 1.5;
+      font-size: 12px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white;
+      padding: 16px 20px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: #3b82f6;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .header h1 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .header p {
+      font-size: 11.5px;
+      color: #93c5fd;
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 14px;
+      background: #2563eb;
+      border-radius: 2px;
+    }
+
+    /* Method Card */
+    .method-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .method-card.primary {
+      border-left: 4px solid #2563eb;
+      background: #f0f7ff;
+    }
+
+    .method-card.secondary {
+      border-left: 4px solid #8b5cf6;
+    }
+
+    .method-card.global {
+      border-left: 4px solid #10b981;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .badge-recommend { background: #2563eb; color: white; }
+    .badge-skill { background: #8b5cf6; color: white; }
+    .badge-global { background: #10b981; color: white; }
+
+    .card-desc {
+      font-size: 11px;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .file-path {
+      font-size: 11px;
+      color: #1e40af;
+      font-weight: 600;
+      background: rgba(219, 234, 254, 0.6);
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    /* Code Box */
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 7px 10px;
+      border-radius: 50px 6px 6px 6px;
+      border-radius: 6px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 10.5px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-top: 4px;
+    }
+
+    .code-comment { color: #94a3b8; }
+    .code-cmd { color: #38bdf8; font-weight: 600; }
+
+    /* Compact Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    table th, table td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      text-align: left;
+    }
+
+    table th {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    /* Callout */
+    .callout {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 3px solid #16a34a;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #14532d;
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-badge">Quick Setup Manual</div>
+      <h1>내 코딩 프로젝트에 Karpathy 가이드라인 추가 방법</h1>
+      <p>Antigravity IDE 및 주요 AI 코딩 에디터에 적용하는 3가지 간편 방법</p>
+    </div>
+
+    <!-- Section 1: Antigravity Setup Methods -->
+    <div class="section">
+      <div class="section-title">1. Antigravity IDE 프로젝트에 적용하기</div>
+
+      <!-- Option 1: GEMINI.md (Recommended) -->
+      <div class="method-card primary">
+        <div class="card-header">
+          <div class="card-title">방법 1. 프로젝트 상시 규칙 (GEMINI.md) 적용 <span class="badge badge-recommend">가장 추천 ⭐</span></div>
+        </div>
+        <div class="card-desc">에이전트가 코딩 작업 시 이 가이드라인을 <strong>100% 항상 자동 준수</strong>합니다.</div>
+        <div><span class="file-path">적용 위치: [내 프로젝트 루트]\GEMINI.md</span></div>
+        <div class="code-block"><span class="code-comment"># PowerShell: 내 프로젝트 폴더(예: D:\my-project)에 즉시 복사</span>
+<span class="code-cmd">Copy-Item</span> "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" <span class="code-cmd">-Destination</span> "D:\my-project\GEMINI.md"</div>
+      </div>
+
+      <!-- Option 2: Skill (.agents/skills/) -->
+      <div class="method-card secondary">
+        <div class="card-header">
+          <div class="card-title">방법 2. 프로젝트 스킬 (.agents/skills/) 등록 <span class="badge badge-skill">스킬 형태</span></div>
+        </div>
+        <div class="card-desc">Antigravity 스킬 라이브러리로 등록하여 필요 시 참조하도록 설정합니다.</div>
+        <div><span class="file-path">적용 위치: [내 프로젝트 루트]\.agents\skills\karpathy-guidelines\SKILL.md</span></div>
+        <div class="code-block"><span class="code-comment"># PowerShell: 스킬 폴더 생성 후 복사</span>
+<span class="code-cmd">New-Item</span> <span class="code-cmd">-ItemType</span> Directory <span class="code-cmd">-Force</span> <span class="code-cmd">-Path</span> "D:\my-project\.agents\skills\karpathy-guidelines"
+<span class="code-cmd">Copy-Item</span> "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\skills\karpathy-guidelines\SKILL.md" <span class="code-cmd">-Destination</span> "D:\my-project\.agents\skills\karpathy-guidelines\SKILL.md"</div>
+      </div>
+
+      <!-- Option 3: Global Config -->
+      <div class="method-card global">
+        <div class="card-header">
+          <div class="card-title">방법 3. PC 내 모든 프로젝트에 전역(Global) 자동 적용 <span class="badge badge-global">전역 설정</span></div>
+        </div>
+        <div class="card-desc">PC에서 열리는 모든 Antigravity 프로젝트에 공통 기본 규칙으로 자동 적용됩니다.</div>
+        <div><span class="file-path">적용 위치: %USERPROFILE%\.gemini\config\rules\karpathy-guidelines.md</span></div>
+        <div class="code-block"><span class="code-comment"># PowerShell: 전역 rules 디렉터리에 복사</span>
+<span class="code-cmd">New-Item</span> <span class="code-cmd">-ItemType</span> Directory <span class="code-cmd">-Force</span> <span class="code-cmd">-Path</span> "$env:USERPROFILE\.gemini\config\rules"
+<span class="code-cmd">Copy-Item</span> "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" <span class="code-cmd">-Destination</span> "$env:USERPROFILE\.gemini\config\rules\karpathy-guidelines.md"</div>
+      </div>
+    </div>
+
+    <!-- Section 2: Other Editors -->
+    <div class="section">
+      <div class="section-title">2. 타 AI 에디터 프로젝트 적용 파일 요약</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 25%;">개발 도구</th>
+            <th style="width: 35%;">설정 파일 경로</th>
+            <th style="width: 40%;">적용 방법</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Claude Code</strong></td>
+            <td><code>[프로젝트 루트]/CLAUDE.md</code></td>
+            <td>저장소의 <code>CLAUDE.md</code>를 프로젝트 루트에 복사</td>
+          </tr>
+          <tr>
+            <td><strong>Cursor IDE</strong></td>
+            <td><code>[프로젝트 루트]/CURSOR.md</code> 또는 <code>.cursorrules</code></td>
+            <td>루트에 복사하거나 <code>.cursor/rules/</code> 폴더에 배치</td>
+          </tr>
+          <tr>
+            <td><strong>GitHub Copilot</strong></td>
+            <td><code>[프로젝트 루트]/.github/copilot-instructions.md</code></td>
+            <td><code>CLAUDE.md</code> 내용을 해당 파일에 붙여넣기</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Section 3: Verification -->
+    <div class="section">
+      <div class="section-title">3. 적용 후 확인 및 팁</div>
+      <div class="callout">
+        <strong>💡 적용 후 에이전트의 동작 변화</strong><br>
+        • 모호한 요구사항이 있을 때 임의로 추측하지 않고 <strong>사전 질문과 옵션(트레이드오프)을 먼저 제시</strong>합니다.<br>
+        • 요청하지 않은 불필요한 클래스/설정 등의 <strong>오버엔지니어링이 방지</strong>되며 최소한의 간결한 코드를 작성합니다.<br>
+        • 내가 수정한 대상 외의 <strong>주변 코드나 주석을 건드리지 않고 정밀하게(Surgical) 수정</strong>합니다.
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div>Antigravity IDE • Karpathy Guidelines Setup Guide</div>
+      <div>문서 생성일시: 2026-08-16</div>
+    </div>
+  </div>
+</body>
+</html>

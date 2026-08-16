@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karpathy Guidelines - 내 프로젝트 적용 가이드</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-glow: rgba(59, 130, 246, 0.25);
+      --bg: #0b0f19;
+      --card-bg: rgba(17, 24, 39, 0.85);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --code-bg: #030712;
+      --accent-green: #10b981;
+      --accent-purple: #a855f7;
+      --accent-amber: #f59e0b;
+      --radius: 12px;
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --card-border: rgba(0, 0, 0, 0.08);
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --code-bg: #1e293b;
+      --primary-glow: rgba(59, 130, 246, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 30px 20px 60px;
+      transition: background-color 0.3s ease;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .wrapper {
+      max-width: 920px;
+      width: 100%;
+    }
+
+    /* Top Nav & Theme Toggle */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .theme-toggle-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+    .theme-toggle-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.4) 0%, rgba(59, 130, 246, 0.15) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 16px;
+      padding: 32px 28px;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px var(--primary-glow);
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #60a5fa, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    [data-theme="light"] .hero h1 {
+      background: linear-gradient(90deg, #1d4ed8, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 680px;
+    }
+
+    /* Interactive Path Customizer */
+    .customizer-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .customizer-box label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .customizer-input {
+      flex: 1;
+      min-width: 260px;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      color: #38bdf8;
+      font-family: "Consolas", monospace;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      transition: var(--transition);
+    }
+    .customizer-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-glow);
+    }
+
+    /* Tabs */
+    .tab-nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 8px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: var(--transition);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px var(--primary-glow);
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    /* Cards */
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+    .badge-primary { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .badge-skill { background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); }
+    .badge-global { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .target-path-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--primary);
+      font-family: "Consolas", monospace;
+      margin-bottom: 12px;
+    }
+
+    /* Code Block with Copy Button */
+    .code-container {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid var(--card-border);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .code-content {
+      padding: 12px 14px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: var(--transition);
+    }
+    .copy-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+    .copy-btn.copied {
+      background: var(--accent-green);
+      color: white;
+      border-color: var(--accent-green);
+    }
+
+    /* Summary Info Box */
+    .info-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-top: 24px;
+    }
+    .info-box h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-green);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .info-box ul {
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .info-box li {
+      margin-bottom: 4px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="brand-tag">⚡ Andrej Karpathy Skills</div>
+      <button class="theme-toggle-btn" id="themeToggle">🌓 테마 전환</button>
+    </div>
+
+    <!-- Hero Header -->
+    <div class="hero">
+      <h1>내 코딩 프로젝트에 Karpathy 가이드라인 적용하기</h1>
+      <p>AI 코딩 에이전트의 4가지 주요 실수(과도한 추측, 오버엔지니어링, 불필요한 코드 변경, 검증 부족)를 차단하는 프로젝트 설정 가이드입니다.</p>
+    </div>
+
+    <!-- Dynamic Path Customizer -->
+    <div class="customizer-box">
+      <label for="projectPathInput">📁 내 프로젝트 폴더 경로:</label>
+      <input type="text" id="projectPathInput" class="customizer-input" value="D:\my-project" placeholder="예: D:\workspace\my-app 또는 C:\Users\...\my-project">
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab('tab-antigravity')">✨ Antigravity IDE (추천)</button>
+      <button class="tab-btn" onclick="switchTab('tab-claude')">🤖 Claude Code</button>
+      <button class="tab-btn" onclick="switchTab('tab-cursor')">🖱️ Cursor IDE</button>
+      <button class="tab-btn" onclick="switchTab('tab-copilot')">🐙 GitHub Copilot</button>
+    </div>
+
+    <!-- Tab 1: Antigravity IDE -->
+    <div id="tab-antigravity" class="tab-content active">
+      <!-- Method 1: GEMINI.md (Recommended) -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">
+            1. 프로젝트 상시 규칙 (GEMINI.md) 적용
+            <span class="badge badge-primary">가장 추천 ⭐</span>
+          </div>
+        </div>
+        <p class="card-desc">에이전트가 코딩 작업 시 이 가이드라인을 <strong>100% 항상 자동 준수</strong>합니다.</p>
+        <div class="target-path-pill" id="pill-gemini">📍 대상 위치: D:\my-project\GEMINI.md</div>
+        <div class="code-container">
+          <div class="code-header">
+            <span>PowerShell Terminal</span>
+            <button class="copy-btn" onclick="copyCode('code-gemini', this)">📋 복사하기</button>
+          </div>
+          <pre class="code-content" id="code-gemini">Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" -Destination "D:\my-project\GEMINI.md"</pre>
+        </div>
+      </div>
+
+      <!-- Method 2: .agents/skills/ -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">
+            2. 프로젝트 스킬 (.agents/skills/) 등록
+            <span class="badge badge-skill">스킬 형태</span>
+          </div>
+        </div>
+        <p class="card-desc">Antigravity 스킬 라이브러리로 등록하여 필요 시 에이전트가 참조하도록 설정합니다.</p>
+        <div class="target-path-pill" id="pill-skill">📍 대상 위치: D:\my-project\.agents\skills\karpathy-guidelines\SKILL.md</div>
+        <div class="code-container">
+          <div class="code-header">
+            <span>PowerShell Terminal</span>
+            <button class="copy-btn" onclick="copyCode('code-skill', this)">📋 복사하기</button>
+          </div>
+          <pre class="code-content" id="code-skill">New-Item -ItemType Directory -Force -Path "D:\my-project\.agents\skills\karpathy-guidelines"
+Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\skills\karpathy-guidelines\SKILL.md" -Destination "D:\my-project\.agents\skills\karpathy-guidelines\SKILL.md"</pre>
+        </div>
+      </div>
+
+      <!-- Method 3: Global Rules -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">
+            3. PC 내 모든 프로젝트에 전역(Global) 자동 적용
+            <span class="badge badge-global">전역 설정</span>
+          </div>
+        </div>
+        <p class="card-desc">PC에서 열리는 모든 Antigravity 작업 폴더에 공통 기본 규칙으로 자동 적용됩니다.</p>
+        <div class="target-path-pill">📍 대상 위치: %USERPROFILE%\.gemini\config\rules\karpathy-guidelines.md</div>
+        <div class="code-container">
+          <div class="code-header">
+            <span>PowerShell Terminal</span>
+            <button class="copy-btn" onclick="copyCode('code-global', this)">📋 복사하기</button>
+          </div>
+          <pre class="code-content" id="code-global">New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini\config\rules"
+Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" -Destination "$env:USERPROFILE\.gemini\config\rules\karpathy-guidelines.md"</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Claude Code -->
+    <div id="tab-claude" class="tab-content">
+      <div class="card">
+        <div class="card-title">Claude Code 프로젝트 적용</div>
+        <p class="card-desc">프로젝트 루트에 <code>CLAUDE.md</code> 파일을 복사하면 Claude Code가 시작할 때 자동으로 지침을 읽고 실행합니다.</p>
+        <div class="target-path-pill" id="pill-claude">📍 대상 위치: D:\my-project\CLAUDE.md</div>
+        <div class="code-container">
+          <div class="code-header">
+            <span>PowerShell Terminal</span>
+            <button class="copy-btn" onclick="copyCode('code-claude', this)">📋 복사하기</button>
+          </div>
+          <pre class="code-content" id="code-claude">Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" -Destination "D:\my-project\CLAUDE.md"</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Cursor IDE -->
+    <div id="tab-cursor" class="tab-content">
+      <div class="card">
+        <div class="card-title">Cursor IDE 프로젝트 적용</div>
+        <p class="card-desc">프로젝트 루트에 <code>CURSOR.md</code>를 두거나 <code>.cursor/rules/</code> 디렉터리에 배치합니다.</p>
+        <div class="target-path-pill" id="pill-cursor">📍 대상 위치: D:\my-project\CURSOR.md</div>
+        <div class="code-container">
+          <div class="code-header">
+            <span>PowerShell Terminal</span>
+            <button class="copy-btn" onclick="copyCode('code-cursor', this)">📋 복사하기</button>
+          </div>
+          <pre class="code-content" id="code-cursor">Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CURSOR.md" -Destination "D:\my-project\CURSOR.md"</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: GitHub Copilot -->
+    <div id="tab-copilot" class="tab-content">
+      <div class="card">
+        <div class="card-title">GitHub Copilot 지침 적용</div>
+        <p class="card-desc"><code>.github/copilot-instructions.md</code> 파일을 생성하여 에이전트 맞춤 지침으로 등록합니다.</p>
+        <div class="target-path-pill" id="pill-copilot">📍 대상 위치: D:\my-project\.github\copilot-instructions.md</div>
+        <div class="code-container">
+          <div class="code-header">
+            <span>PowerShell Terminal</span>
+            <button class="copy-btn" onclick="copyCode('code-copilot', this)">📋 복사하기</button>
+          </div>
+          <pre class="code-content" id="code-copilot">New-Item -ItemType Directory -Force -Path "D:\my-project\.github"
+Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" -Destination "D:\my-project\.github\copilot-instructions.md"</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Box -->
+    <div class="info-box">
+      <h3>💡 적용 완료 후 에이전트의 주요 동작 변화</h3>
+      <ul>
+        <li><strong>Think Before Coding:</strong> 요구사항이 모호할 때 마음대로 넘겨짚지 않고 사전 질문 및 트레이드오프를 제시합니다.</li>
+        <li><strong>Simplicity First:</strong> 요청하지 않은 불필요한 설정 클래스나 오버엔지니어링 없이 가장 간결한 코드를 작성합니다.</li>
+        <li><strong>Surgical Changes:</strong> 수정 대상이 아닌 기존 코드나 주석을 건드리지 않고 정밀하게(Surgical) 변경합니다.</li>
+        <li><strong>Goal-Driven Execution:</strong> 테스트와 명확한 검증 단계를 거쳐 구현을 완료합니다.</li>
+      </ul>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div>Antigravity IDE & Andrej Karpathy Skills Guide</div>
+    </footer>
+  </div>
+
+  <script>
+    // Tab switching
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      
+      event.currentTarget.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    // Dynamic Path Updater
+    const pathInput = document.getElementById('projectPathInput');
+    const sourceDir = "d:\\joeun_work\\Geminnai\\multica-aiandrej-karpathy-skills";
+
+    function updateSnippets() {
+      const targetPath = pathInput.value.trim() || "D:\\my-project";
+
+      // Gemini.md
+      document.getElementById('pill-gemini').innerText = `📍 대상 위치: ${targetPath}\\GEMINI.md`;
+      document.getElementById('code-gemini').innerText = `Copy-Item "${sourceDir}\\CLAUDE.md" -Destination "${targetPath}\\GEMINI.md"`;
+
+      // Skill
+      document.getElementById('pill-skill').innerText = `📍 대상 위치: ${targetPath}\\.agents\\skills\\karpathy-guidelines\\SKILL.md`;
+      document.getElementById('code-skill').innerText = `New-Item -ItemType Directory -Force -Path "${targetPath}\\.agents\\skills\\karpathy-guidelines"\nCopy-Item "${sourceDir}\\skills\\karpathy-guidelines\\SKILL.md" -Destination "${targetPath}\\.agents\\skills\\karpathy-guidelines\\SKILL.md"`;
+
+      // Claude
+      document.getElementById('pill-claude').innerText = `📍 대상 위치: ${targetPath}\\CLAUDE.md`;
+      document.getElementById('code-claude').innerText = `Copy-Item "${sourceDir}\\CLAUDE.md" -Destination "${targetPath}\\CLAUDE.md"`;
+
+      // Cursor
+      document.getElementById('pill-cursor').innerText = `📍 대상 위치: ${targetPath}\\CURSOR.md`;
+      document.getElementById('code-cursor').innerText = `Copy-Item "${sourceDir}\\CURSOR.md" -Destination "${targetPath}\\CURSOR.md"`;
+
+      // Copilot
+      document.getElementById('pill-copilot').innerText = `📍 대상 위치: ${targetPath}\\.github\\copilot-instructions.md`;
+      document.getElementById('code-copilot').innerText = `New-Item -ItemType Directory -Force -Path "${targetPath}\\.github"\nCopy-Item "${sourceDir}\\CLAUDE.md" -Destination "${targetPath}\\.github\\copilot-instructions.md"`;
+    }
+
+    pathInput.addEventListener('input', updateSnippets);
+
+    // Clipboard Copy
+    function copyCode(elementId, btn) {
+      const codeText = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(codeText).then(() => {
+        const originalText = btn.innerHTML;
+        btn.classList.add('copied');
+        btn.innerHTML = '✅ 복사 완료!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = originalText;
+        }, 2000);
+      });
+    }
+
+    // Theme Toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'light') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    });
+  </script>
+</body>
+</html>
