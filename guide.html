@@ -392,7 +392,7 @@
       <div class="section-title">3. 내 프로젝트에 즉시 적용하는 명령어 (PowerShell)</div>
       
       <p style="font-size: 12px; color: #475569; margin-bottom: 6px;">
-        원하는 대상 프로젝트 경로(예: <code>D:\my-project</code>)에 터미널 명령어로 바로 복사할 수 있습니다.
+        원하는 대상 프로젝트 경로(예: <code>F:\my-project</code>)에 터미널 명령어로 바로 복사할 수 있습니다.
       </p>
 
       <div class="step-item">
@@ -400,7 +400,7 @@
         <div class="step-content">
           <strong>방법 A. 프로젝트 상시 규칙(`GEMINI.md`)으로 즉시 복사하기 (추천)</strong>
           <div class="code-block"><span class="code-comment"># 대상 프로젝트 루트에 GEMINI.md로 복사</span>
-<span class="code-command">Copy-Item</span> "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" <span class="code-command">-Destination</span> "D:\my-project\GEMINI.md"</div>
+<span class="code-command">Copy-Item</span> "F:\joeun_work\GEMINI_WORK\multica-aiandrej-karpathy-skills\CLAUDE.md" <span class="code-command">-Destination</span> "F:\my-project\GEMINI.md"</div>
         </div>
       </div>
 
@@ -409,8 +409,8 @@
         <div class="step-content">
           <strong>방법 B. 프로젝트 스킬(`.agents/skills/`)로 등록하기</strong>
           <div class="code-block"><span class="code-comment"># 스킬 폴더 생성 후 SKILL.md 파일 복사</span>
-<span class="code-command">New-Item</span> <span class="code-command">-ItemType</span> Directory <span class="code-command">-Force</span> <span class="code-command">-Path</span> "D:\my-project\.agents\skills\karpathy-guidelines"
-<span class="code-command">Copy-Item</span> "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\skills\karpathy-guidelines\SKILL.md" <span class="code-command">-Destination</span> "D:\my-project\.agents\skills\karpathy-guidelines\SKILL.md"</div>
+<span class="code-command">New-Item</span> <span class="code-command">-ItemType</span> Directory <span class="code-command">-Force</span> <span class="code-command">-Path</span> "F:\my-project\.agents\skills\karpathy-guidelines"
+<span class="code-command">Copy-Item</span> "F:\joeun_work\GEMINI_WORK\multica-aiandrej-karpathy-skills\skills\karpathy-guidelines\SKILL.md" <span class="code-command">-Destination</span> "F:\my-project\.agents\skills\karpathy-guidelines\SKILL.md"</div>
         </div>
       </div>
 
@@ -420,7 +420,7 @@
           <strong>방법 C. PC 전체(전역 Global) Antigravity에 항시 적용하기</strong>
           <div class="code-block"><span class="code-comment"># 전역 config rules 폴더에 복사</span>
 <span class="code-command">New-Item</span> <span class="code-command">-ItemType</span> Directory <span class="code-command">-Force</span> <span class="code-command">-Path</span> "$env:USERPROFILE\.gemini\config\rules"
-<span class="code-command">Copy-Item</span> "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" <span class="code-command">-Destination</span> "$env:USERPROFILE\.gemini\config\rules\karpathy-guidelines.md"</div>
+<span class="code-command">Copy-Item</span> "F:\joeun_work\GEMINI_WORK\multica-aiandrej-karpathy-skills\CLAUDE.md" <span class="code-command">-Destination</span> "$env:USERPROFILE\.gemini\config\rules\karpathy-guidelines.md"</div>
         </div>
       </div>
     </div>

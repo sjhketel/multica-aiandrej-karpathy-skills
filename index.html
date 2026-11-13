@@ -390,7 +390,7 @@
     <!-- Dynamic Path Customizer -->
     <div class="customizer-box">
       <label for="projectPathInput">📁 내 프로젝트 폴더 경로:</label>
-      <input type="text" id="projectPathInput" class="customizer-input" value="D:\my-project" placeholder="예: D:\workspace\my-app 또는 C:\Users\...\my-project">
+      <input type="text" id="projectPathInput" class="customizer-input" value="F:\my-project" placeholder="예: F:\workspace\my-app 또는 C:\Users\...\my-project">
     </div>
 
     <!-- Tab Navigation -->
@@ -412,13 +412,13 @@
           </div>
         </div>
         <p class="card-desc">에이전트가 코딩 작업 시 이 가이드라인을 <strong>100% 항상 자동 준수</strong>합니다.</p>
-        <div class="target-path-pill" id="pill-gemini">📍 대상 위치: D:\my-project\GEMINI.md</div>
+        <div class="target-path-pill" id="pill-gemini">📍 대상 위치: F:\my-project\GEMINI.md</div>
         <div class="code-container">
           <div class="code-header">
             <span>PowerShell Terminal</span>
             <button class="copy-btn" onclick="copyCode('code-gemini', this)">📋 복사하기</button>
           </div>
-          <pre class="code-content" id="code-gemini">Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" -Destination "D:\my-project\GEMINI.md"</pre>
+          <pre class="code-content" id="code-gemini">Copy-Item "F:\joeun_work\GEMINI_WORK\multica-aiandrej-karpathy-skills\CLAUDE.md" -Destination "F:\my-project\GEMINI.md"</pre>
         </div>
       </div>
 
@@ -431,14 +431,14 @@
           </div>
         </div>
         <p class="card-desc">Antigravity 스킬 라이브러리로 등록하여 필요 시 에이전트가 참조하도록 설정합니다.</p>
-        <div class="target-path-pill" id="pill-skill">📍 대상 위치: D:\my-project\.agents\skills\karpathy-guidelines\SKILL.md</div>
+        <div class="target-path-pill" id="pill-skill">📍 대상 위치: F:\my-project\.agents\skills\karpathy-guidelines\SKILL.md</div>
         <div class="code-container">
           <div class="code-header">
             <span>PowerShell Terminal</span>
             <button class="copy-btn" onclick="copyCode('code-skill', this)">📋 복사하기</button>
           </div>
-          <pre class="code-content" id="code-skill">New-Item -ItemType Directory -Force -Path "D:\my-project\.agents\skills\karpathy-guidelines"
-Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\skills\karpathy-guidelines\SKILL.md" -Destination "D:\my-project\.agents\skills\karpathy-guidelines\SKILL.md"</pre>
+          <pre class="code-content" id="code-skill">New-Item -ItemType Directory -Force -Path "F:\my-project\.agents\skills\karpathy-guidelines"
+Copy-Item "F:\joeun_work\GEMINI_WORK\multica-aiandrej-karpathy-skills\skills\karpathy-guidelines\SKILL.md" -Destination "F:\my-project\.agents\skills\karpathy-guidelines\SKILL.md"</pre>
         </div>
       </div>
 
@@ -458,7 +458,7 @@ Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\skills\karpat
             <button class="copy-btn" onclick="copyCode('code-global', this)">📋 복사하기</button>
           </div>
           <pre class="code-content" id="code-global">New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini\config\rules"
-Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" -Destination "$env:USERPROFILE\.gemini\config\rules\karpathy-guidelines.md"</pre>
+Copy-Item "F:\joeun_work\GEMINI_WORK\multica-aiandrej-karpathy-skills\CLAUDE.md" -Destination "$env:USERPROFILE\.gemini\config\rules\karpathy-guidelines.md"</pre>
         </div>
       </div>
     </div>
@@ -468,13 +468,13 @@ Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" -D
       <div class="card">
         <div class="card-title">Claude Code 프로젝트 적용</div>
         <p class="card-desc">프로젝트 루트에 <code>CLAUDE.md</code> 파일을 복사하면 Claude Code가 시작할 때 자동으로 지침을 읽고 실행합니다.</p>
-        <div class="target-path-pill" id="pill-claude">📍 대상 위치: D:\my-project\CLAUDE.md</div>
+        <div class="target-path-pill" id="pill-claude">📍 대상 위치: F:\my-project\CLAUDE.md</div>
         <div class="code-container">
           <div class="code-header">
             <span>PowerShell Terminal</span>
             <button class="copy-btn" onclick="copyCode('code-claude', this)">📋 복사하기</button>
           </div>
-          <pre class="code-content" id="code-claude">Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" -Destination "D:\my-project\CLAUDE.md"</pre>
+          <pre class="code-content" id="code-claude">Copy-Item "F:\joeun_work\GEMINI_WORK\multica-aiandrej-karpathy-skills\CLAUDE.md" -Destination "F:\my-project\CLAUDE.md"</pre>
         </div>
       </div>
     </div>
@@ -484,13 +484,13 @@ Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" -D
       <div class="card">
         <div class="card-title">Cursor IDE 프로젝트 적용</div>
         <p class="card-desc">프로젝트 루트에 <code>CURSOR.md</code>를 두거나 <code>.cursor/rules/</code> 디렉터리에 배치합니다.</p>
-        <div class="target-path-pill" id="pill-cursor">📍 대상 위치: D:\my-project\CURSOR.md</div>
+        <div class="target-path-pill" id="pill-cursor">📍 대상 위치: F:\my-project\CURSOR.md</div>
         <div class="code-container">
           <div class="code-header">
             <span>PowerShell Terminal</span>
             <button class="copy-btn" onclick="copyCode('code-cursor', this)">📋 복사하기</button>
           </div>
-          <pre class="code-content" id="code-cursor">Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CURSOR.md" -Destination "D:\my-project\CURSOR.md"</pre>
+          <pre class="code-content" id="code-cursor">Copy-Item "F:\joeun_work\GEMINI_WORK\multica-aiandrej-karpathy-skills\CURSOR.md" -Destination "F:\my-project\CURSOR.md"</pre>
         </div>
       </div>
     </div>
@@ -500,14 +500,14 @@ Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" -D
       <div class="card">
         <div class="card-title">GitHub Copilot 지침 적용</div>
         <p class="card-desc"><code>.github/copilot-instructions.md</code> 파일을 생성하여 에이전트 맞춤 지침으로 등록합니다.</p>
-        <div class="target-path-pill" id="pill-copilot">📍 대상 위치: D:\my-project\.github\copilot-instructions.md</div>
+        <div class="target-path-pill" id="pill-copilot">📍 대상 위치: F:\my-project\.github\copilot-instructions.md</div>
         <div class="code-container">
           <div class="code-header">
             <span>PowerShell Terminal</span>
             <button class="copy-btn" onclick="copyCode('code-copilot', this)">📋 복사하기</button>
           </div>
-          <pre class="code-content" id="code-copilot">New-Item -ItemType Directory -Force -Path "D:\my-project\.github"
-Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" -Destination "D:\my-project\.github\copilot-instructions.md"</pre>
+          <pre class="code-content" id="code-copilot">New-Item -ItemType Directory -Force -Path "F:\my-project\.github"
+Copy-Item "F:\joeun_work\GEMINI_WORK\multica-aiandrej-karpathy-skills\CLAUDE.md" -Destination "F:\my-project\.github\copilot-instructions.md"</pre>
         </div>
       </div>
     </div>
@@ -541,10 +541,10 @@ Copy-Item "d:\joeun_work\Geminnai\multica-aiandrej-karpathy-skills\CLAUDE.md" -D
 
     // Dynamic Path Updater
     const pathInput = document.getElementById('projectPathInput');
-    const sourceDir = "d:\\joeun_work\\Geminnai\\multica-aiandrej-karpathy-skills";
+    const sourceDir = "F:\\joeun_work\\GEMINI_WORK\\multica-aiandrej-karpathy-skills";
 
     function updateSnippets() {
-      const targetPath = pathInput.value.trim() || "D:\\my-project";
+      const targetPath = pathInput.value.trim() || "F:\\my-project";
 
       // Gemini.md
       document.getElementById('pill-gemini').innerText = `📍 대상 위치: ${targetPath}\\GEMINI.md`;
